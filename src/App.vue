@@ -1,0 +1,100 @@
+<template>
+  <div id="app">
+    <div class="ui inverted segment navbar">
+      <div class="ui center aligned container">
+        <div class="ui large secondary inverted pointing menu compact">
+          
+          <template v-if="isLoggedIn">
+            <router-link to="/words" exact class="item">
+              <i class="comment outline icon"></i> Words
+            </router-link>
+
+            <router-link to="/words/new" class="item">
+              <i class="plus circle icon"></i> New
+            </router-link>
+
+            <router-link to="/test" class="item">
+              <i class="graduation cap icon"></i> Test
+            </router-link>
+          </template>
+
+          <router-link to="/about" class="item">
+            <i class="address book icon"></i> About Me
+          </router-link>
+
+          <div class="right menu">
+              <template v-if="!isLoggedIn">
+                  <router-link to="/login" class="item">Login</router-link>
+                  <router-link to="/register" class="item">Register</router-link>
+              </template>
+              <a v-else class="item" @click="logout">Logout</a>
+           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ui text container">
+      <div class="ui one column grid">
+        <div class="column">
+          <router-view />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'app',
+  data() {
+    return {
+      isLoggedIn: false
+    };
+  },
+  created() {
+    this.updateLoginStatus();
+  },
+  watch: {
+    '$route'() {
+      this.updateLoginStatus();
+    }
+  },
+  methods: {
+    updateLoginStatus() {
+      this.isLoggedIn = !!localStorage.getItem('access_token');
+    },
+    logout() {
+      localStorage.removeItem('access_token');
+      localStorage.removeItem('user');
+      this.updateLoginStatus(); 
+      this.$router.push('/login');
+    }
+  }
+};
+</script>
+
+<style>
+#app > div.navbar {
+  margin-bottom: 1.5em;
+}
+.myFlash {
+  width: 250px;
+  margin: 10px;
+  position: absolute;
+  top: 50;
+  right: 0;
+}
+input {
+  width: 300px;
+}
+div.label {
+  width: 120px;
+}
+div.input {
+  margin-bottom: 10px;
+}
+button.ui.button {
+  margin-top: 15px;
+  display: block;
+}
+</style>
